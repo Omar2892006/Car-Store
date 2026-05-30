@@ -1,0 +1,96 @@
+:root { --primary: hsl(224, 84%, 22%); --accent: hsl(221, 50%, 72%); --bg: hwb(220 94% 4%); --text: hsl(0, 0%, 100%); }
+body { background: var(--bg); font-family: 'Segoe UI', sans-serif; margin: 0; padding-top: 100px; text-align: center; 
+    /* هنا بنحط الفاميه + مسار الصورة في سطر واحد */
+    background: linear-gradient(rgba(0, 0, 0, 0.455), rgba(0, 0, 0, 0.6)), 
+                url('../car.png');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    
+    
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    min-height: 100vh;
+    margin: 0;
+
+
+/* الشريط العلوي الثابت */
+.navbar { background: hwb(0 0% 100% / 0.475); position: fixed; top: 0; width: 100%; padding: 10px 0; box-shadow: 0 4px 12px rgba(255, 244, 244, 0.395); z-index: 1000; display: flex; justify-content: center; }
+.navbar a { color: var(--text); text-decoration: none; margin: 0 10px; font-weight: 600; padding: 10px 18px; border-radius: 20px; transition: 0.3s; }
+.navbar a:hover { background: var(--primary); color: #ffffff; transform: translateY(-2px); }
+
+/* الكروت والنماذج */
+.card { background: lab(57.98% 73.97 -65.02 / 0.612); padding: 40px; border-radius: 20px; display: inline-block; margin: 30px auto; width: 420px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+h2 { color: var(--primary); margin-bottom: 25px; }
+input, select { width: 100%; padding: 14px; margin: 10px 0; border: 1px solid #000000; border-radius: 10px; box-sizing: border-box; font-size: 16px; }
+button { background: linear-gradient(135deg, var(--primary), var(--accent)); color: rgb(0, 0, 0); border: none; padding: 16px; width: 100%; border-radius: 10px; font-weight: bold; cursor: pointer; transition: 0.5s; margin-top: 15px; }
+button:hover { box-shadow: 0 5px 15px rgb(17, 38, 102); transform: scale(1.02); }
+.footer {
+    position: fixed; /* هيثبته في أسفل المتصفح */
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.499) !important; /* خلفية سودة شفافة */
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 10px 0;
+    z-index: 1000; /* عشان يفضل فوق أي حاجة تانية */
+}
+/* تنسيق القسم العام */
+.cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px;
+    flex-wrap: wrap; /* عشان لو فتحته من شاشة صغيرة ينزلوا تحت بعض */
+}
+
+/* تنسيق الكارد الواحد */
+.custom-card {
+    background: #fff;
+    width: 320px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+/* تأثير عند الوقوف بالماوس */
+.custom-card:hover {
+    transform: translateY(-10px);
+}
+
+.custom-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.custom-card h3 {
+    margin: 15px 0;
+    color: #333;
+}
+/* تنسيق للفورم عشان العناصر تظهر تحت بعض */
+
+.btn-card {
+    display: inline-block;
+    padding: 10px 20px;
+    margin-top: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+/* تنسيق الصندوق الرئيسي للفاتورة */
+}
+@media print {
+    .navbar, .footer, .no-print {
+        display: none !important;
+    }
+}
+.alert { background: #dff9fb; color: #271f83; }

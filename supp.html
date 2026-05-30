@@ -1,0 +1,25 @@
+{% extends "index.html" %}
+{% block content %}
+<div class="card">
+    <h2>🎧 تذاكر الدعم الفني والشكاوى</h2>
+    <form action="/save/supp" method="POST">
+        <input name="f1" placeholder="اسم العميل أو الفني" required>
+        <input name="f2" placeholder="موضوع الشكوى أو الطلب" required>
+          <select name="emp_id" class="form-select" required>
+    <option value="" disabled selected>Select Employee</option>
+  
+    <option value="7">John Doe</option>
+    <option value="8">Alice Johnson</option>
+    
+</select>
+        <select name="f3">
+            <option value="" disabled selected>أولوية الطلب</option>
+            <option value="عادي">عادي</option>
+            <option value="عاجل">عاجل جداً</option>
+            <option value="طارئ">حالة طارئة</option>
+            
+        </select>
+        <button type="submit">إرسال الطلب للمتابعة</button>
+    </form>
+</div>
+{% endblock %}

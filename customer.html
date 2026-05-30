@@ -1,0 +1,30 @@
+{% extends "index.html" %}
+{% block content %}
+    <link rel="stylesheet" href="style.css">
+
+<div class="card p-3 mb-4">
+
+    <h2 class="text-center">👤 إضافة عميل جديد</h2>
+    
+    <form action="/save_customer" method="POST">
+        <input name="f1" class="form-control" placeholder="اسم العميل" required>
+        <input name="f2" class="form-control" placeholder="البريد الإلكتروني" required>
+        <input name="f3" class="form-control" placeholder="رقم التليفون" required>
+        <input name="f4" class="form-control" placeholder="العنوان" required>
+        <button type="submit" class="btn btn-primary">حفظ العميل في قاعدة البيانات</button>
+    </form>
+</div> 
+
+<div class="row">
+    {% for img in luxury %}
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <img src="{{ url_for('static', filename='images/' + img) }}" class="card-img-top" style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+                <h5 class="card-title">{{ img.split('.')[0] }}</h5>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

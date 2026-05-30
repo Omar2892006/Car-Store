@@ -1,0 +1,12 @@
+<div class="row">
+    {% for img in images_list %}
+    <div class="col-md-4">
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/' + img) }}" class="card-img-top">
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% block content %}
+{% endblock %}

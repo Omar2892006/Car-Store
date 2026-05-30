@@ -1,0 +1,12 @@
+{% extends "index.html" %}
+{% block content %}
+<div class="card">
+    <h2>👥 إدارة شؤون الموظفين</h2>
+    <form action="/save/emp" method="POST">
+        <input name="f1" placeholder="اسم الموظف بالكامل" required>
+        <input name="f2" placeholder="المسمى الوظيفي (مثلاً: بائع / فني)" required>
+        <input name="f3" placeholder="الراتب الشهري" required>
+        <button type="submit">إضافة الموظف لقاعدة البيانات</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "index.html" %}
+{% block content %}
+
+<div id="invoice-box" class="card">
+    {% if inv %}
+        <h1 style="color: white;">فاتورة مبيعات</h1>
+        <p><strong>رقم الفاتورة:</strong> {{ inv[0] }}</p>
+        <p><strong>رقم العميل:</strong> {{ inv[1] }}</p>
+        <p><strong>الإجمالي:</strong> {{ inv[2] }}</p>
+        <p><strong>التاريخ:</strong> {{ inv[3] }}</p>
+        <p><strong>رقم الموظف:</strong> {{ inv[4] }}</p>
+        <p><strong>المنتج:</strong> {{ inv[5] }}</p>
+        <button class="no-print" onclick="window.print()">طباعة الفاتورة</button>
+    {% else %}
+        <h2>أدخل بيانات الفاتورة</h2>
+        <form action="/save/invoice" method="POST">
+            <input type="text" name="customer_id" placeholder="رقم العميل" required>
+            <input type="number" name="total_price" placeholder="الإجمالي" required>
+            <input type="date" name="date" required>
+            <input type="number" name="emp_id" placeholder="رقم الموظف" required>
+            <input type="text" name="item_sold" placeholder="الشيء المباع" required>
+            <button type="submit">حفظ الفاتورة</button>
+        </form>
+    {% endif %}
+</div>
+
+{% endblock %}

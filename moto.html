@@ -1,0 +1,19 @@
+{% extends "index.html" %}
+{% block content %}
+<div class="card">
+    <h2>🏍️ قسم الدراجات النارية</h2>
+    <form action="/save/moto" method="POST">
+        <input name="f1" placeholder="ماركة الموتوسيكل (Brand)" required>
+        <input name="f2" placeholder="قوة المحرك (Engine CC)" required>
+        <input name="f3" placeholder="سعر البيع المقترح" required>
+          <select name="emp_id" class="form-select" required>
+    <option value="" disabled selected>Select Employee</option>
+    
+    <option value="5">Emily Watson</option>
+    <option value="6">David Miller</option>
+    
+</select>
+        <button type="submit">تسجيل البيانات</button>
+    </form>
+</div>
+{% endblock %}

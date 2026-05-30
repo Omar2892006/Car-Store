@@ -1,0 +1,33 @@
+{% extends "index.html" %}
+{% block content %}
+
+<div class="card p-3 mb-4">
+    <h2>🛒 تسجيل المبيعات</h2>
+    <form action="/save/sales" method="POST">
+        <input name="f1" placeholder="اسم العميل" required>
+        <input name="f2" placeholder="موديل السيارة" required>
+        <input name="f3" placeholder="السعر الكلي" required>
+  <select name="emp_id" class="form-select" required>
+    <option value="" disabled selected>Select Employee</option>
+    <option value="1">Ahmed Atef</option>
+    <option value="2">Ahmed Khaled</option>
+    
+</select>
+        <button type="submit">حفظ في الأكسيس</button>
+    </form>
+</div>
+
+<div class="row">
+    {% for img in luxury %}
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <img src="{{ url_for('static', filename='images/' + img) }}" class="card-img-top" style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+                <h5 class="card-title">{{ img.split('.')[0] }}</h5>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

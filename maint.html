@@ -1,0 +1,19 @@
+{% extends "index.html" %}
+{% block content %}
+<div class="card">
+    <h2>🔧 قسم الصيانة</h2>
+    <form action="/save/maint" method="POST">
+        <input name="f1" placeholder="رقم اللوحة" required>
+        <input name="f2" placeholder="وصف العطل" required>
+        <input name="f3" placeholder="تكلفة الصيانة" required>
+          <select name="emp_id" class="form-select" required>
+    <option value="" disabled selected>Select Employee</option>
+   
+    <option value="3">Sarah John</option>
+    <option value="4">Mark Spencer</option>
+    
+</select>
+        <button type="submit">تسجيل العطل</button>
+    </form>
+</div>
+{% endblock %}
